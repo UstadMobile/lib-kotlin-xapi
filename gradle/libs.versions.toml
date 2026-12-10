@@ -1,0 +1,28 @@
+[versions]
+agp = "9.5.3"
+android-compileSdk = "37"
+android-minSdk = "24"
+jvm-toolchain = "17"
+kotlin = "2.4.10"
+kotlinxSerializationJson = "1.11.0"
+uri-kmp = "0.0.21"
+kotlinx-date-time = "0.8.0"
+openeel-common-serializers = "1.0.0"
+ktor = "3.5.1"
+napier = "2.7.1"
+xmlutil = "1.0.1"
+
+[libraries]
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+uri-kmp = { module = "com.eygraber:uri-kmp", version.ref = "uri-kmp" }
+kotlinx-date-time = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-date-time" }
+openeel-common-serializers = { module = "org.openeel.commonserializers:openeel-common-serializers", version.ref = "openeel-common-serializers" }
+ktor-client-core = { module = "io.ktor:ktor-client-core-jvm", version.ref = "ktor" }
+ktor-server-core = { module = "io.ktor:ktor-server-core-jvm", version.ref = "ktor" }
+napier = { module = "io.github.aakira:napier", version.ref = "napier" }
+xmlutil-serialization = { module = "io.github.pdvrieze.xmlutil:serialization", version.ref = "xmlutil" }
+
+[plugins]
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
