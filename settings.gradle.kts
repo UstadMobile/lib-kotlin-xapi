@@ -23,5 +23,6 @@ dependencyResolutionManagement {
 }
 
 include(":lib-xapi-core")
+include(":lib-xapi-test")
 include(":lib-dataloadstate")
 include(":lib-dataloadstate-ktor-server")
