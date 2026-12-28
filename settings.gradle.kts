@@ -24,5 +24,6 @@ dependencyResolutionManagement {
 
 include(":lib-xapi-core")
 include(":lib-xapi-test")
+include(":lib-xapi-roomdb")
 include(":lib-dataloadstate")
 include(":lib-dataloadstate-ktor-server")
