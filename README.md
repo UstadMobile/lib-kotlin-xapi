@@ -4,7 +4,7 @@ This library is a work-in-progress.
 
 It provides:
 
-* xAPI object models built using
+* xAPI object [models](lib-xapi-core/src/commonMain/kotlin/org/openeel/lib/xapi/model) built using
   [Kotlin serialization](https://kotlinlang.org/docs/serialization.html) that follow the xAPI 1.0.3
   specification.
 * Type safe Kotlin interfaces for xAPI resources (statements, activity profile, state, and agent profile)
