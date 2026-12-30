@@ -12,12 +12,11 @@ import org.openeel.lib.xapi.resources.XapiStateResource
 import org.openeel.lib.xapi.resources.XapiStatementsResource
 
 class XapiResourceRepository(
-    private val local: XapiResourceLocal,
-    private val remote: XapiResource,
-    private val remoteWriteQueue: XapiRemoteWriteQueue,
-    private val json: Json,
+    internal val local: XapiResourceLocal,
+    internal val remote: XapiResource,
+    internal val remoteWriteQueue: XapiRemoteWriteQueue,
+    internal val json: Json,
 ) : XapiResource {
-
 
     override val statements: XapiStatementsResource by lazy {
         XapiStatementsResourceRepository(

@@ -28,6 +28,10 @@ kotlin {
             implementation(libs.napier)
         }
 
+        androidMain.dependencies {
+            implementation(libs.androidx.work.runtime.ktx)
+        }
+
         commonTest.dependencies {
             implementation(kotlin("test"))
         }

@@ -20,7 +20,6 @@ class DrainXapiRemoteWriteQueueUseCase(
     private val localDataSource: XapiResourceLocal,
     private val json: Json = Json,
 ) {
-
     private suspend fun <MultiDocParams: Any, SingleDocParams: ISingleDocumentParams, T: XapiDocumentResource<MultiDocParams, SingleDocParams>> T.processDocumentQueueItem(
         remote: T,
         queueItem: XapiRemoteWriteQueueItem
