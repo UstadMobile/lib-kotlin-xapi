@@ -24,6 +24,7 @@ dependencyResolutionManagement {
 
 include(":lib-xapi-core")
 include(":lib-xapi-http-client")
+include(":lib-xapi-repository")
 include(":lib-xapi-ktor-server")
 include(":lib-xapi-test")
 include(":lib-xapi-roomdb")

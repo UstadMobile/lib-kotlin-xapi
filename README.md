@@ -14,6 +14,8 @@ It provides:
   * [lib-xapi-roomdb](lib-xapi-roomdb) a 
     [Room Database](https://developer.android.com/training/data-storage/room) implementation that can
     store and retrieve xAPI data using an SQLite database. 
+  * [lib-xapi-repository](lib-xapi-repository) an offline-first repository implementation backed by
+    local and remote xAPI resources.
   * [lib-xapi-ktor-server](lib-xapi-ktor-server) KTOR server routing that can be used to run an 
     xAPI server.
 

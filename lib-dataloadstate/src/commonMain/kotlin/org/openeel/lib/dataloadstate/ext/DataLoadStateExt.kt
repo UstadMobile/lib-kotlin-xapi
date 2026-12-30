@@ -9,8 +9,10 @@ import org.openeel.lib.dataloadstate.DataLoadState
 import org.openeel.lib.dataloadstate.DataLoadingState
 import org.openeel.lib.dataloadstate.NoDataLoadedState
 import io.ktor.http.HttpHeaders
+import io.ktor.http.headers
 import io.ktor.http.toHttpDate
 import io.ktor.util.date.GMTDate
+import org.openeel.lib.dataloadstate.DataLoadParams
 import org.openeel.lib.dataloadstate.throwable.isPermanentHttpError
 
 fun <T: Any> DataLoadState<T>.combineWithRemote(
@@ -334,4 +336,30 @@ fun <T: Any> DataLoadState<T>.takeIfShouldUpdateLocal(
  */
 fun DataLoadState<*>.isPermanentError(): Boolean {
     return (this as? DataErrorResult)?.error?.isPermanentHttpError() == true
+}
+
+/**
+ * Copy the receiver [DataLoadParams] for validation against a remote resource. This will add validator
+ * headers (Last-Modified and If-None-Match).
+ *
+ * @receiver [DataLoadParams] e.g. as provided to a resource repository function from a ViewModel or
+ *           other caller.
+ * @param localMetaInfo [DataLoadMetaInfo] received from loading the local datasource.
+ * @return [DataLoadParams] with validators If-Modified-Since and If-None-Match set using [localMetaInfo]
+ *         where available.
+ */
+fun DataLoadParams.copyToValidateOnRemote(
+    localMetaInfo: DataLoadMetaInfo,
+): DataLoadParams {
+    return copy(
+        requestHeaders = headers {
+            appendAll(this@copyToValidateOnRemote.requestHeaders)
+            localMetaInfo.headers[HttpHeaders.LastModified]?.also {
+                set(HttpHeaders.IfModifiedSince, it)
+            }
+            localMetaInfo.headers[HttpHeaders.ETag]?.also {
+                set(HttpHeaders.IfNoneMatch, it)
+            }
+        }
+    )
 }
