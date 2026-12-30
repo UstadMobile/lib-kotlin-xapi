@@ -13,7 +13,7 @@ import org.openeel.lib.xapi.remotewritequeue.EnqueueDrainXapiRemoteWriteQueueUse
 
 /**
  * Enqueue a [WorkManager] work item to drain the Xapi Remote Write Queue. The ApplicationContext
- * must implement [org.openeel.lib.xapi.XapiResourceFactory] to enable the Worker to retrieve a
+ * must implement [WorkerXapiResourceFactory] to enable the Worker to retrieve a
  * [org.openeel.lib.xapi.repository.XapiResourceRepository].
  */
 class EnqueueDrainXapiRemoteWriteQueueUseCaseAndroidImpl(

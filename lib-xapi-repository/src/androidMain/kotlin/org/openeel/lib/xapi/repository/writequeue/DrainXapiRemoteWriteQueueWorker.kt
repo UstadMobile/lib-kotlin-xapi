@@ -6,7 +6,6 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import io.github.aakira.napier.Napier
 import io.ktor.http.Url
-import org.openeel.lib.xapi.XapiResourceFactory
 import org.openeel.lib.xapi.remotewritequeue.DrainXapiRemoteWriteQueueUseCase
 import org.openeel.lib.xapi.repository.XapiResourceRepository
 
@@ -23,9 +22,8 @@ class DrainXapiRemoteWriteQueueWorker(
 
         val auth = inputData.getString(KEY_AUTH)
 
-        val xapiResourceRepository = (applicationContext as? XapiResourceFactory)?.getXapiResource(
-            endpoint = endpointUrl,
-            authentication = auth,
+        val xapiResourceRepository  =(applicationContext as? WorkerXapiResourceFactory)?.getWorkerXapiResource(
+            endpoint = endpointUrl, authentication = auth,
         ) as? XapiResourceRepository ?: return Result.failure().also {
             Log.e("DrainXapiRemoteWriteQueueWorker", "Worker could not get repository")
         }
