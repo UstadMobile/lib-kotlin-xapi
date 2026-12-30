@@ -41,7 +41,7 @@ kotlin {
         }
 
         jvmTest.dependencies {
-
+            implementation(projects.libXapiTest)
         }
 
         commonTest.dependencies {
