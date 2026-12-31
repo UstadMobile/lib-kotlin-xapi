@@ -17,8 +17,8 @@ import org.openeel.lib.dataloadstate.http.ext.getAsDataLoadState
 import org.openeel.lib.dataloadstate.http.ext.getDataLoadResultAsFlow
 import org.openeel.lib.xapi.httpclient.ext.setXapiDocumentBody
 import org.openeel.lib.xapi.httpclient.ext.throwXapiExceptionIfNotSuccessful
-import org.openeel.lib.xapi.httpclient.ext.useDataLoadParams
-import org.openeel.lib.xapi.httpclient.ext.useRetryOnExceptionOrServerErrors
+import org.openeel.lib.dataloadstate.http.ext.useDataLoadParams
+import org.openeel.lib.dataloadstate.http.ext.useRetryOnExceptionOrServerErrors
 import org.openeel.lib.xapi.model.XapiDocument
 import org.openeel.lib.xapi.resources.XapiActivityProfileResource
 

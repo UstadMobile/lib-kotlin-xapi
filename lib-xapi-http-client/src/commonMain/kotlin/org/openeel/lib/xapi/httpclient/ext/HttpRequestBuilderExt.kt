@@ -12,7 +12,6 @@ import io.ktor.util.filter
 import org.openeel.lib.dataloadstate.DataLoadParams
 import org.openeel.lib.xapi.model.XapiDocument
 
-private const val DEFAULT_MAX_RETRIES = 3
 
 /**
  * Set the given XapiDocument as the body. This will:
@@ -29,26 +28,4 @@ suspend fun HttpRequestBuilder.setXapiDocumentBody(
     )
     contentType(ContentType.parse(document.type))
     setBody(document.contentsAsByteArray())
-}
-
-internal fun HttpRequestBuilder.useRetryOnExceptionOrServerErrors() {
-    retry {
-        retryOnExceptionOrServerErrors(DEFAULT_MAX_RETRIES)
-    }
-}
-
-private val EXCLUDE_HEADERS = listOf("host", "accept-encoding")
-
-/**
- * Use the request headers and/or other settings on [DataLoadParams] on the receiver
- * [HttpRequestBuilder]. This will filter out headers that SHOULD NOT be sent e.g. host.
- */
-fun HttpRequestBuilder.useDataLoadParams(
-    dataLoadParams: DataLoadParams
-) {
-    headers.appendAll(
-        stringValues = dataLoadParams.requestHeaders.filter { key, _ ->
-            !EXCLUDE_HEADERS.any { it.equals(key, ignoreCase = true) }
-        }
-    )
 }

@@ -16,8 +16,9 @@ import org.openeel.lib.dataloadstate.DataLoadState
 import org.openeel.lib.dataloadstate.http.ext.toDataLoadState
 import org.openeel.lib.dataloadstate.http.ext.getAsDataLoadState
 import org.openeel.lib.dataloadstate.http.ext.getDataLoadResultAsFlow
+import org.openeel.lib.dataloadstate.http.ext.useDataLoadParams
+import org.openeel.lib.dataloadstate.http.ext.useRetryOnExceptionOrServerErrors
 import org.openeel.lib.xapi.composites.AssignmentAndProgress
-import org.openeel.lib.xapi.httpclient.ext.useRetryOnExceptionOrServerErrors
 import org.openeel.lib.xapi.model.AssignmentSummary
 import org.openeel.lib.xapi.model.XapiAgent
 import org.openeel.lib.xapi.model.XapiStatement
@@ -25,7 +26,6 @@ import org.openeel.lib.xapi.model.XapiStatementResult
 import org.openeel.lib.xapi.resources.XapiStatementsResource
 import org.openeel.lib.xapi.resources.XapiStatementsResource.GetStatementParams
 import org.openeel.lib.xapi.httpclient.ext.appendEndpointSegments
-import org.openeel.lib.xapi.httpclient.ext.useDataLoadParams
 import kotlin.uuid.Uuid
 
 class XapiStatementsResourceHttpClient(
