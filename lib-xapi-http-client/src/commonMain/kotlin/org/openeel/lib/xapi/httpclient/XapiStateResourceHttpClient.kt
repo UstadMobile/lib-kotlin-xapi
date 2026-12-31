@@ -13,8 +13,8 @@ import org.openeel.lib.dataloadstate.DataLoadParams
 import org.openeel.lib.dataloadstate.DataLoadState
 import org.openeel.lib.xapi.httpclient.ext.appendEndpointSegments
 import org.openeel.lib.xapi.httpclient.ext.bodyAsXapiDocument
-import org.openeel.lib.xapi.httpclient.ext.getAsDataLoadState
-import org.openeel.lib.xapi.httpclient.ext.getDataLoadResultAsFlow
+import org.openeel.lib.dataloadstate.http.ext.getAsDataLoadState
+import org.openeel.lib.dataloadstate.http.ext.getDataLoadResultAsFlow
 import org.openeel.lib.xapi.httpclient.ext.setXapiDocumentBody
 import org.openeel.lib.xapi.httpclient.ext.throwXapiExceptionIfNotSuccessful
 import org.openeel.lib.xapi.httpclient.ext.useDataLoadParams

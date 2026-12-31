@@ -31,20 +31,6 @@ fun HttpResponse.throwXapiExceptionIfNotSuccessful() {
         throw XapiException(status.value, status.description)
 }
 
-internal fun HttpResponse.dataLoadMetaInfo(): DataLoadMetaInfo {
-    val varyHeader = headers.getAll(HttpHeaders.Vary)
-        ?.joinToString(separator = ",")
-
-    return DataLoadMetaInfo(
-        url = request.url,
-        lastModified = lastModifiedAsLong(),
-        etag = etag(),
-        consistentThrough = consistentThrough(),
-        varyHeader = varyHeader,
-        permissionsLastModified = permissionsLastModified(),
-        headers = headers,
-    )
-}
 
 /**
  * Convert the Http Body to a XapiDocument using the bodyAsBytes() function
@@ -56,51 +42,4 @@ internal suspend fun HttpResponse.bodyAsXapiDocument(): XapiDocument {
             ?: throw IllegalArgumentException("bodyAsXapiDocument: No Last-Modified header found in response"),
         contents = bodyAsBytes()
     )
-}
-
-internal suspend fun <T : Any> HttpResponse.toDataLoadState(
-    typeInfo: TypeInfo,
-): DataLoadState<T> {
-    return toDataLoadState { body(typeInfo) }
-}
-
-internal suspend fun <T : Any> HttpResponse.toDataLoadState(
-    bodyAdapter: suspend (HttpResponse) -> T
-): DataLoadState<T> {
-    val metaInfo = dataLoadMetaInfo()
-    return when {
-        status == HttpStatusCode.NotModified -> {
-            NoDataLoadedState.notModified(metaInfo = metaInfo)
-        }
-
-        status == HttpStatusCode.NotFound -> {
-            NoDataLoadedState.notFound(metaInfo = metaInfo)
-        }
-
-        status.isSuccess() -> {
-            DataReadyState(
-                data = bodyAdapter(this),
-                metaInfo = metaInfo
-            )
-        }
-
-        else -> {
-            DataErrorResult(
-                error = HttpErrorResponseException(status.value, status.description),
-                metaInfo = metaInfo,
-            )
-        }
-    }
-}
-
-internal fun HttpResponse.lastModifiedAsLong(): Long {
-    return lastModified()?.time ?: -1
-}
-
-internal fun HttpResponse.consistentThrough(): Instant? {
-    return headers[DataLayerHeaders.XConsistentThrough]?.let(Instant::parse)
-}
-
-internal fun HttpResponse.permissionsLastModified(): Instant? {
-    return headers[DataLayerHeaders.XPermissionsLastModified]?.let(Instant::parse)
 }

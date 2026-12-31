@@ -1,6 +1,5 @@
-package org.openeel.lib.xapi.httpclient.ext
+package org.openeel.lib.dataloadstate.http.ext
 
-import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
@@ -13,11 +12,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import org.openeel.lib.dataloadstate.DataErrorResult
 import org.openeel.lib.dataloadstate.DataLoadMetaInfo
-import org.openeel.lib.dataloadstate.DataLoadParams
 import org.openeel.lib.dataloadstate.DataLoadState
 import org.openeel.lib.dataloadstate.DataLoadingState
 
-internal suspend fun <T : Any> HttpClient.getAsDataLoadState(
+suspend fun <T : Any> HttpClient.getAsDataLoadState(
     url: Url,
     typeInfo: TypeInfo,
     block: HttpRequestBuilder.() -> Unit = { },
@@ -29,7 +27,7 @@ internal suspend fun <T : Any> HttpClient.getAsDataLoadState(
     )
 }
 
-internal suspend fun <T : Any> HttpClient.getAsDataLoadState(
+suspend fun <T : Any> HttpClient.getAsDataLoadState(
     url: Url,
     bodyAdapter: suspend (HttpResponse) -> T,
     block: HttpRequestBuilder.() -> Unit = { },
@@ -39,7 +37,6 @@ internal suspend fun <T : Any> HttpClient.getAsDataLoadState(
             block()
         }.toDataLoadState(bodyAdapter = bodyAdapter)
     } catch (throwable: Throwable) {
-        Napier.d("Exception loading $url", throwable)
         DataErrorResult(
             error = throwable,
             metaInfo = DataLoadMetaInfo(url = url)
@@ -47,16 +44,15 @@ internal suspend fun <T : Any> HttpClient.getAsDataLoadState(
     }
 }
 
-internal suspend inline fun <reified T : Any> HttpClient.getAsDataLoadState(
+suspend inline fun <reified T : Any> HttpClient.getAsDataLoadState(
     url: Url,
     noinline block: HttpRequestBuilder.() -> Unit = { },
 ): DataLoadState<T> {
     return getAsDataLoadState(url, typeInfo<T>(), block)
 }
 
-internal inline fun <reified T : Any> HttpClient.getDataLoadResultAsFlow(
+inline fun <reified T : Any> HttpClient.getDataLoadResultAsFlow(
     noinline urlFn: suspend () -> Url,
-    @Suppress("unused") dataLoadParams: DataLoadParams,
     noinline block: HttpRequestBuilder.() -> Unit = { },
 ): Flow<DataLoadState<T>> {
     return flow {
@@ -66,7 +62,7 @@ internal inline fun <reified T : Any> HttpClient.getDataLoadResultAsFlow(
     }
 }
 
-internal fun <T : Any> HttpClient.getDataLoadResultAsFlow(
+fun <T : Any> HttpClient.getDataLoadResultAsFlow(
     urlFn: suspend () -> Url,
     bodyAdapter: suspend (HttpResponse) -> T,
     requestBuilder: HttpRequestBuilder.() -> Unit = { },
